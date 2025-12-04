@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Use Case Diagram</title>
+    <link rel="stylesheet" href="/static/css/usd.css">
+</head>
+
+<body class="diagram-page">
+
+    <h1 class="title">UML Diagram</h1>
+
+    <!-- BUTTONS -->
+    <div class="button-container">
+        <button onclick="location.href='use-case.html'">Use Case Diagram</button>
+        <button onclick="location.href='class.html'">Class Diagram</button>
+        <button onclick="location.href='activity.html'">Activity Diagram</button>
+        <button onclick="location.href='sequence.html'">Sequence Diagram</button>
+    </div>
+
+    <!-- DIAGRAM DISPLAY AREA -->
+    <div id="diagram-container">
+
+        <!-- ======================== USE CASE DIAGRAM TAB ======================== -->
+        <div id="usecase" class="diagram">
+
+            <!-- MAIN CONTENT -->
+            <div class="diagram-container">
+
+                <!-- HEADER -->
+                <header class="diagram-header fade-in">
+                    <h1>Use Case Diagram</h1>
+                </header>
+
+                <!-- WHAT IS USE CASE -->
+                <section class="content-section slide-up">
+                    <h2>What is Use Case Diagram?</h2>
+
+                    <div class="description-box">
+                        <p>A Use Case Diagram is a behavioral UML diagram that represents the functional
+                            requirements of a system. It shows the relationships between actors and use cases.</p>
+
+                        <p>It helps stakeholders understand the system’s functionality in a simple, visual way
+                            without deep technical details.</p>
+                    </div>
+                </section>
+
+                <!-- UML NOTATIONS -->
+                <section class="content-section slide-up">
+                    <h2>UML Notations & Elements</h2>
+
+                    <div class="notations-grid">
+
+                        <!-- ACTOR -->
+                        <div class="notation-card">
+                            <div class="notation-shape">
+                                <svg width="80" height="100">
+                                    <circle cx="40" cy="20" r="12" fill="none" stroke="#1e60ff" stroke-width="2"/>
+                                    <line x1="40" y1="32" x2="40" y2="60" stroke="#1e60ff" stroke-width="2"/>
+                                    <line x1="40" y1="45" x2="20" y2="55" stroke="#1e60ff" stroke-width="2"/>
+                                    <line x1="40" y1="45" x2="60" y2="55" stroke="#1e60ff" stroke-width="2"/>
+                                    <line x1="40" y1="60" x2="20" y2="85" stroke="#1e60ff" stroke-width="2"/>
+                                    <line x1="40" y1="60" x2="60" y2="85" stroke="#1e60ff" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="notation-info">
+                                <h3>Actor</h3>
+                                <p>Represents a user or external system interacting with the system.</p>
+                            </div>
+                        </div>
+
+                        <!-- USE CASE -->
+                        <div class="notation-card">
+                            <div class="notation-shape">
+                                <svg width="140" height="70">
+                                    <ellipse cx="70" cy="35" rx="65" ry="30"
+                                            fill="none" stroke="#1e60ff" stroke-width="2"/>
+                                    <text x="70" y="40" text-anchor="middle"
+                                          fill="#1e60ff" font-size="14">Use Case</text>
+                                </svg>
+                            </div>
+                            <div class="notation-info">
+                                <h3>Use Case</h3>
+                                <p>A functionality the system provides to achieve a goal.</p>
+                            </div>
+                        </div>
+
+                        <!-- SYSTEM BOUNDARY -->
+                        <div class="notation-card">
+                            <div class="notation-shape">
+                                <svg width="200" height="150">
+                                    <rect x="5" y="20" width="190" height="125"
+                                        fill="none" stroke="#1e60ff" stroke-width="2"/>
+                                    <text x="10" y="15" fill="#1e60ff"
+                                        font-size="12" font-weight="bold">System</text>
+                                </svg>
+                            </div>
+                            <div class="notation-info">
+                                <h3>System Boundary</h3>
+                                <p>Defines the internal scope of the system.</p>
+                            </div>
+                        </div>
+
+                        <!-- ASSOCIATION -->
+                        <div class="notation-card">
+                            <div class="notation-shape">
+                                <svg width="150" height="40">
+                                    <line x1="10" y1="20" x2="140" y2="20"
+                                        stroke="#1e60ff" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="notation-info">
+                                <h3>Association</h3>
+                                <p>A link showing interaction between actor and use case.</p>
+                            </div>
+                        </div>
+
+                        <!-- INCLUDE -->
+                        <div class="notation-card">
+                            <div class="notation-shape">
+                                <svg width="180" height="50">
+                                    <defs>
+                                        <marker id="inc-arrow" markerWidth="10" markerHeight="10" refX="9"
+                                                refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L9,3 z" fill="#1e60ff"/>
+                                        </marker>
+                                    </defs>
+                                    <line x1="10" y1="25" x2="160" y2="25"
+                                          stroke="#1e60ff" stroke-width="2"
+                                          stroke-dasharray="5,5"
+                                          marker-end="url(#inc-arrow)"/>
+                                    <text x="90" y="15" text-anchor="middle"
+                                          fill="#1e60ff" font-size="11">&lt;&lt;include&gt;&gt;</text>
+                                </svg>
+                            </div>
+                            <div class="notation-info">
+                                <h3>Include</h3>
+                                <p>When a use case always includes another use case.</p>
+                            </div>
+                        </div>
+
+                        <!-- EXTEND -->
+                        <div class="notation-card">
+                            <div class="notation-shape">
+                                <svg width="180" height="50">
+                                    <defs>
+                                        <marker id="ext-arrow" markerWidth="10" markerHeight="10" refX="9"
+                                                refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L9,3 z" fill="#1e60ff"/>
+                                        </marker>
+                                    </defs>
+                                    <line x1="10" y1="25" x2="160" y2="25"
+                                          stroke="#1e60ff" stroke-width="2"
+                                          stroke-dasharray="5,5" marker-end="url(#ext-arrow)"/>
+                                    <text x="90" y="15" text-anchor="middle"
+                                          fill="#1e60ff" font-size="11">&lt;&lt;extend&gt;&gt;</text>
+                                </svg>
+                            </div>
+                            <div class="notation-info">
+                                <h3>Extend</h3>
+                                <p>Optional behavior extending the base use case.</p>
+                            </div>
+                        </div>
+
+                        <!-- GENERALIZATION -->
+                        <div class="notation-card">
+                            <div class="notation-shape">
+                                <svg width="150" height="50">
+                                    <defs>
+                                        <marker id="gen-arrow" markerWidth="15" markerHeight="15" refX="12"
+                                                refY="5" orient="auto">
+                                            <path d="M0,0 L0,10 L10,5 z"
+                                                  fill="white" stroke="#1e60ff" stroke-width="2"/>
+                                        </marker>
+                                    </defs>
+                                    <line x1="10" y1="25" x2="140" y2="25"
+                                          stroke="#1e60ff" stroke-width="2"
+                                          marker-end="url(#gen-arrow)"/>
+                                </svg>
+                            </div>
+                            <div class="notation-info">
+                                <h3>Generalization</h3>
+                                <p>Represents inheritance between actors or use cases.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- EXAMPLE -->
+                <section class="content-section slide-up">
+                    <h2>Complete Example: College Voting System</h2>
+
+                    <div class="example-box">
+                        <div class="example-diagram">
+                            <h3>Visual Representation</h3>
+
+                            <div class="diagram-svg">
+                                <svg width="900" height="500" xmlns="http://www.w3.org/2000/svg">
+        
+                                    <!-- MARKERS -->
+                                    <defs>
+                                        <marker id="uc-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                            <path d="M0,0 L0,6 L9,3 z" fill="#1e60ff"></path>
+                                        </marker>
+                                    </defs>
+                                
+                                    <!-- SYSTEM BOUNDARY -->
+                                    <rect x="200" y="40" width="450" height="420" fill="none" stroke="#1e60ff" stroke-width="2"></rect>
+                                    <text x="210" y="35" fill="#1e60ff" font-size="15" font-weight="bold">
+                                        College Voting System
+                                    </text>
+                                
+                                    <!-- LEFT ACTOR: Student -->
+                                    <circle cx="80" cy="120" r="15" fill="none" stroke="#1e60ff" stroke-width="2"></circle>
+                                    <line x1="80" y1="135" x2="80" y2="170" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="80" y1="150" x2="60" y2="165" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="80" y1="150" x2="100" y2="165" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="80" y1="170" x2="60" y2="200" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="80" y1="170" x2="100" y2="200" stroke="#1e60ff" stroke-width="2"></line>
+                                    <text x="80" y="220" text-anchor="middle" fill="#1e60ff" font-size="12">Student</text>
+                                
+                                    <!-- RIGHT ACTOR: Admin (SHIFTED RIGHT) -->
+                                    <circle cx="820" cy="120" r="15" fill="none" stroke="#1e60ff" stroke-width="2"></circle>
+                                    <line x1="820" y1="135" x2="820" y2="170" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="820" y1="150" x2="800" y2="165" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="820" y1="150" x2="840" y2="165" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="820" y1="170" x2="800" y2="200" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="820" y1="170" x2="840" y2="200" stroke="#1e60ff" stroke-width="2"></line>
+                                    <text x="820" y="220" text-anchor="middle" fill="#1e60ff" font-size="12">Admin</text>
+                                
+                                    <!-- USE CASES -->
+                                    <ellipse cx="375" cy="110" rx="90" ry="28" fill="none" stroke="#1e60ff" stroke-width="2"></ellipse>
+                                    <text x="375" y="115" text-anchor="middle" fill="#1e60ff" font-size="12">Register</text>
+                                
+                                    <ellipse cx="375" cy="180" rx="90" ry="28" fill="none" stroke="#1e60ff" stroke-width="2"></ellipse>
+                                    <text x="375" y="185" text-anchor="middle" fill="#1e60ff" font-size="12">Login</text>
+                                
+                                    <ellipse cx="375" cy="250" rx="90" ry="28" fill="none" stroke="#1e60ff" stroke-width="2"></ellipse>
+                                    <text x="375" y="255" text-anchor="middle" fill="#1e60ff" font-size="12">View Candidates</text>
+                                
+                                    <ellipse cx="375" cy="320" rx="90" ry="28" fill="none" stroke="#1e60ff" stroke-width="2"></ellipse>
+                                    <text x="375" y="325" text-anchor="middle" fill="#1e60ff" font-size="12">Vote</text>
+                                
+                                    <ellipse cx="375" cy="390" rx="90" ry="28" fill="none" stroke="#1e60ff" stroke-width="2"></ellipse>
+                                    <text x="375" y="395" text-anchor="middle" fill="#1e60ff" font-size="12">View Results</text>
+                                
+                                    <!-- INCLUDE USE CASE -->
+                                    <ellipse cx="570" cy="320" rx="70" ry="25" fill="none" stroke="#1e60ff" stroke-width="2"></ellipse>
+                                    <text x="570" y="325" text-anchor="middle" fill="#1e60ff" font-size="11">Verify Eligibility</text>
+                                
+                                    <!-- INCLUDE ARROW (STOPPED BEFORE ELLIPSE) -->
+                                    <line x1="460" y1="320" x2="505" y2="320" stroke="#1e60ff" 
+                                          stroke-width="2" stroke-dasharray="4,4" marker-end="url(#uc-arrow)"></line>
+                                    <text x="455" y="310" fill="#1e60ff" font-size="10">&lt;&lt;include&gt;&gt;</text>
+                                
+                                    <!-- EXTEND USE CASE -->
+                                    <ellipse cx="570" cy="180" rx="70" ry="25" fill="none" stroke="#1e60ff" stroke-width="2"></ellipse>
+                                    <text x="570" y="185" text-anchor="middle" fill="#1e60ff" font-size="11">Forgot Password</text>
+                                
+                                    <!-- EXTEND ARROW (STOPPED BEFORE ELLIPSE) -->
+                                    <line x1="460" y1="180" x2="505" y2="180" stroke="#1e60ff" 
+                                          stroke-width="2" stroke-dasharray="4,4" marker-end="url(#uc-arrow)"></line>
+                                    <text x="455" y="170" fill="#1e60ff" font-size="10">&lt;&lt;extend&gt;&gt;</text>
+                                
+                                    <!-- ASSOCIATIONS -->
+                                    <line x1="95" y1="140" x2="285" y2="110" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="95" y1="150" x2="285" y2="180" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="95" y1="160" x2="285" y2="250" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="95" y1="170" x2="285" y2="320" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="95" y1="180" x2="285" y2="390" stroke="#1e60ff" stroke-width="2"></line>
+                                
+                                    <line x1="800" y1="140" x2="465" y2="250" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="800" y1="150" x2="465" y2="320" stroke="#1e60ff" stroke-width="2"></line>
+                                    <line x1="800" y1="160" x2="465" y2="390" stroke="#1e60ff" stroke-width="2"></line>
+                                
+                                </svg>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="diagram-footer">
+                    <a href="/" class="footer-link">Home Page</a>
+                </footer>
+
+            </div>
+        </div>
+
+        <!-- ===================== CLASS DIAGRAM TAB ===================== -->
+        <div id="class" class="diagram" style="display:none;">
+            <h2>Class Diagram</h2>
+            <div class="placeholder">[ Class Diagram Coming Soon ]</div>
+        </div>
+
+        <!-- ===================== ACTIVITY DIAGRAM TAB ===================== -->
+        <div id="activity" class="diagram" style="display:none;">
+            <h2>Activity Diagram</h2>
+            <div class="placeholder">[ Activity Diagram Coming Soon ]</div>
+        </div>
+
+        <!-- ===================== SEQUENCE DIAGRAM TAB ===================== -->
+        <div id="sequence" class="diagram" style="display:none;">
+            <h2>Sequence Diagram</h2>
+            <div class="placeholder">[ Sequence Diagram Coming Soon ]</div>
+        </div>
+
+    </div>
+
+    <!-- TAB SWITCHING SCRIPT -->
+    <script>
+        function showDiagram(type) {
+            document.querySelectorAll('.diagram').forEach(d => d.style.display = 'none');
+            document.getElementById(type).style.display = 'block';
+            window.scrollTo(0, 0); // Auto scroll to top
+        }
+    </script>
+
+</body>
+</html>

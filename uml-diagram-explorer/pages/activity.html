@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Daigram</title>
+    <link rel="stylesheet" href="/static/css/usd.css">
+</head>
+
+<body class="diagram-page">
+
+    <h1 class="title">UML Diagram</h1>
+
+    <!-- BUTTONS -->
+    <div class="button-container">
+        <button onclick="location.href='use-case.html'">Use Case Diagram</button>
+        <button onclick="location.href='class.html'">Class Diagram</button>
+        <button onclick="location.href='activity.html'">Activity Diagram</button>
+        <button onclick="location.href='sequence.html'">Sequence Diagram</button>
+    </div>
+
+    <!-- DIAGRAM DISPLAY AREA -->
+    <div id="diagram-container">
+
+
+        <div class="diagram-container">
+
+            <!-- Title -->
+            <header class="diagram-header fade-in">
+                <h1>Activity Diagram</h1>
+            </header>
+
+            <!-- Description Section -->
+            <section class="content-section slide-up">
+                <h2>What is an Activity Diagram?</h2>
+
+                <div class="description-box">
+                    <p>An Activity Diagram is a behavioral UML diagram that represents a workflow or sequence of
+                        operations. It shows the movement from one activity to another, including decisions, loops, and
+                        parallel processes.</p>
+
+                    <p>These diagrams help visualize business processes, system workflows, and logic flows before
+                        implementation. Activity diagrams are widely used in software design, business modeling, and
+                        algorithm representation.</p>
+                </div>
+            </section>
+
+            <!-- UML Notations Section -->
+            <section class="content-section slide-up">
+                <h2>UML Notations & Elements</h2>
+
+                <div class="notations-grid">
+
+                    <div class="notation-card">
+                        <div class="notation-shape">
+                            <svg width="60" height="60">
+                                <circle cx="30" cy="30" r="15" fill="#1e60ff" />
+                            </svg>
+                        </div>
+                        <div class="notation-info">
+                            <h3>Initial Node</h3>
+                            <p>The starting point of the activity flow. Represented by a filled black circle.</p>
+                        </div>
+                    </div>
+
+                    <div class="notation-card">
+                        <div class="notation-shape">
+                            <svg width="60" height="60">
+                                <circle cx="30" cy="30" r="15" fill="none" stroke="#1e60ff" stroke-width="2" />
+                                <circle cx="30" cy="30" r="9" fill="#1e60ff" />
+                            </svg>
+                        </div>
+                        <div class="notation-info">
+                            <h3>Final Node</h3>
+                            <p>The end of the workflow. A circle with a filled dot inside.</p>
+                        </div>
+                    </div>
+
+                    <div class="notation-card">
+                        <div class="notation-shape">
+                            <svg width="160" height="60">
+                                <rect x="10" y="10" width="140" height="40" rx="20" fill="none" stroke="#1e60ff"
+                                    stroke-width="2" />
+                                <text x="80" y="36" text-anchor="middle" fill="#1e60ff" font-size="13">Action</text>
+                            </svg>
+                        </div>
+                        <div class="notation-info">
+                            <h3>Action / Activity</h3>
+                            <p>A rounded rectangle representing a task in the process.</p>
+                        </div>
+                    </div>
+
+                    <div class="notation-card">
+                        <div class="notation-shape">
+                            <svg width="80" height="80">
+                                <path d="M40,10 L70,40 L40,70 L10,40 Z" fill="none" stroke="#1e60ff" stroke-width="2" />
+                                <text x="40" y="45" text-anchor="middle" fill="#1e60ff" font-size="12">?</text>
+                            </svg>
+                        </div>
+                        <div class="notation-info">
+                            <h3>Decision Node</h3>
+                            <p>A branching point where different flows continue based on conditions.</p>
+                        </div>
+                    </div>
+
+                    <div class="notation-card">
+                        <div class="notation-shape">
+                            <svg width="80" height="80">
+                                <path d="M40,10 L70,40 L40,70 L10,40 Z" fill="none" stroke="#1e60ff" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <div class="notation-info">
+                            <h3>Merge Node</h3>
+                            <p>A point where multiple alternative flows join without conditions.</p>
+                        </div>
+                    </div>
+
+                    <div class="notation-card">
+                        <div class="notation-shape">
+                            <svg width="120" height="50">
+                                <rect x="10" y="20" width="100" height="8" fill="#1e60ff" />
+                            </svg>
+                        </div>
+                        <div class="notation-info">
+                            <h3>Fork Node</h3>
+                            <p>Splits one flow into parallel activities.</p>
+                        </div>
+                    </div>
+
+                    <div class="notation-card">
+                        <div class="notation-shape">
+                            <svg width="120" height="50">
+                                <rect x="10" y="20" width="100" height="8" fill="#1e60ff" />
+                            </svg>
+                        </div>
+                        <div class="notation-info">
+                            <h3>Join Node</h3>
+                            <p>Combines parallel flows back into one sequence.</p>
+                        </div>
+                    </div>
+
+                    <div class="notation-card">
+                        <div class="notation-shape">
+                            <svg width="260" height="120">
+                                <!-- Swimlane 1 -->
+                                <rect x="10" y="10" width="70" height="100" stroke="#1e60ff" fill="none" />
+                                <text x="45" y="30" text-anchor="middle" fill="#1e60ff" font-size="12"
+                                    font-weight="bold">Customer</text>
+
+                                <!-- Swimlane 2 -->
+                                <rect x="90" y="10" width="70" height="100" stroke="#1e60ff" fill="none" />
+                                <text x="125" y="30" text-anchor="middle" fill="#1e60ff" font-size="12"
+                                    font-weight="bold">System</text>
+
+                                <!-- Swimlane 3 -->
+                                <rect x="170" y="10" width="70" height="100" stroke="#1e60ff" fill="none" />
+                                <text x="205" y="30" text-anchor="middle" fill="#1e60ff" font-size="12"
+                                    font-weight="bold">Database</text>
+                            </svg>
+                        </div>
+
+                        <div class="notation-info">
+                            <h3>Swimlanes</h3>
+                            <p>Used to separate responsibilities among actors or systems.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Example Section -->
+            <section class="content-section slide-up">
+                <h2>Example: Online Order Processing</h2>
+
+                <div class="example-box">
+                    <div class="example-description">
+                        <h3>Scenario Description</h3>
+                        <p>This activity diagram shows how an online order is processed, including validation, payment,
+                            inventory checking, shipping, and workflow decisions.</p>
+                    </div>
+
+                    <div class="example-diagram">
+                        <h3>Visual Representation</h3>
+
+                        <!-- Your SVG Diagram (kept exactly as you provided) -->
+                        <div class="diagram-svg">
+                            <svg width="500" height="650" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="ex3-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3"
+                                        orient="auto">
+                                        <path d="M0,0 L0,6 L9,3 z" fill="#1e60ff"></path>
+                                    </marker>
+                                </defs>
+                                <circle cx="250" cy="30" r="12" fill="#1e60ff"></circle>
+                                <line x1="250" y1="42" x2="250" y2="70" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line>
+                                <rect x="170" y="70" width="160" height="40" rx="20" fill="white" stroke="#1e60ff"
+                                    stroke-width="2"></rect><text x="250" y="95" text-anchor="middle" fill="#1e60ff"
+                                    font-size="12">Receive Order</text>
+                                <line x1="250" y1="110" x2="250" y2="140" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line>
+                                <path d="M250,140 L290,175 L250,210 L210,175 Z" fill="white" stroke="#1e60ff"
+                                    stroke-width="2"></path><text x="250" y="180" text-anchor="middle" fill="#1e60ff"
+                                    font-size="11">Valid?</text>
+                                <line x1="210" y1="175" x2="120" y2="175" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line><text x="175" y="170" text-anchor="middle"
+                                    fill="#1e60ff" font-size="10">[No]</text>
+                                <rect x="30" y="155" width="90" height="40" rx="20" fill="white" stroke="#1e60ff"
+                                    stroke-width="2"></rect><text x="75" y="180" text-anchor="middle" fill="#1e60ff"
+                                    font-size="11">Notify Error</text>
+                                <line x1="75" y1="195" x2="75" y2="590" stroke="#1e60ff" stroke-width="2"></line>
+                                <line x1="75" y1="590" x2="250" y2="590" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line>
+                                <line x1="250" y1="210" x2="250" y2="240" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line><text x="265" y="230" fill="#1e60ff"
+                                    font-size="10">[Yes]</text>
+                                <rect x="200" y="240" width="100" height="8" fill="#1e60ff"></rect><text x="150" y="235"
+                                    fill="#1e60ff" font-size="11" font-weight="bold">Fork</text>
+                                <line x1="220" y1="248" x2="220" y2="280" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line>
+                                <line x1="280" y1="248" x2="280" y2="280" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line>
+                                <rect x="145" y="280" width="150" height="40" rx="20" fill="white" stroke="#1e60ff"
+                                    stroke-width="2"></rect><text x="220" y="305" text-anchor="middle" fill="#1e60ff"
+                                    font-size="11">Process Payment</text>
+                                <rect x="325" y="280" width="120" height="40" rx="20" fill="white" stroke="#1e60ff"
+                                    stroke-width="2"></rect><text x="385" y="305" text-anchor="middle" fill="#1e60ff"
+                                    font-size="11">Check Stock</text>
+                                <line x1="220" y1="320" x2="220" y2="380" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line>
+                                <line x1="385" y1="320" x2="385" y2="360" stroke="#1e60ff" stroke-width="2"></line>
+                                <line x1="385" y1="360" x2="280" y2="360" stroke="#1e60ff" stroke-width="2"></line>
+                                <line x1="280" y1="360" x2="280" y2="380" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line>
+                                <rect x="200" y="380" width="100" height="8" fill="#1e60ff"></rect><text x="150" y="375"
+                                    fill="#1e60ff" font-size="11" font-weight="bold">Join</text>
+                                <line x1="250" y1="388" x2="250" y2="420" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line>
+                                <rect x="170" y="420" width="160" height="40" rx="20" fill="white" stroke="#1e60ff"
+                                    stroke-width="2"></rect><text x="250" y="445" text-anchor="middle" fill="#1e60ff"
+                                    font-size="12">Prepare Shipment</text>
+                                <line x1="250" y1="460" x2="250" y2="490" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line>
+                                <rect x="180" y="490" width="140" height="40" rx="20" fill="white" stroke="#1e60ff"
+                                    stroke-width="2"></rect><text x="250" y="515" text-anchor="middle" fill="#1e60ff"
+                                    font-size="12">Ship Order</text>
+                                <line x1="250" y1="530" x2="250" y2="560" stroke="#1e60ff" stroke-width="2"
+                                    marker-end="url(#ex3-arrow)"></line>
+                                <circle cx="250" cy="590" r="15" fill="none" stroke="#1e60ff" stroke-width="2"></circle>
+                                <circle cx="250" cy="590" r="9" fill="#1e60ff"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="diagram-footer">
+                <a href="/" class="footer-link">Explore More Diagrams</a>
+            </footer>
+
+        </div>
+
+        <script src="/static/js/script.js"></script>
+</body>
+
+</html>
